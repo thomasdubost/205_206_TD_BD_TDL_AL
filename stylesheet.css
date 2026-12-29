@@ -79,10 +79,17 @@ input:focus-visible {
 }
 
 .header-nav a,
-.header-nav div {
-    padding: 8px 12px;
+.header-nav div,
+.header-nav .hamburger-btn
+{
+    &:not(.hamburger-btn){padding: 8px 12px;} /* Le bouton du dropdown se trouve dans le div, la padding ne sera pas appliquer 2 fois */
     font-size: 14px;
     font-weight: 500;
+    /* Nécessaire pour empêcher le style du bouton par défaut de s'appliquer */
+    font-family: unset;
+    line-height: unset;
+    cursor:pointer;
+    /**/
     color: var(--noir-profond);
     text-decoration: none;
     white-space: nowrap;
