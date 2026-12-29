@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
+    color-scheme: light dark;
     --cyan-ufmv: #1EB8E8;
     --noir-profond: #111111;
     --blanc: #FFFFFF;
@@ -8,10 +9,19 @@
     --cyan-clair: #D6F3FC;
     --orange-signal: #FF8A1F;
     --gris-ardoise: #5A6772;
+    --gris-sombre: #272829;
     --gris-clair: #F2F5F7;
     --bordure-claire: rgba(11, 60, 93, 0.12);
     --rayon: 8px;
     --largeur-lecture: 880px;
+
+    --tblanc : light-dark(var(--blanc), var(--gris-sombre));
+    --tnoir-profond : light-dark(var(--noir-profond), var(--blanc));
+    --tbleu-nuit : light-dark(var(--bleu-nuit),var(--cyan-clair));
+    --tgris-clair : light-dark(var(--gris-clair), var(--gris-ardoise));
+    --tgris-ardoise : light-dark(var(--gris-ardoise), var(--gris-clair));
+    --tcyan-clair : light-dark(var(--cyan-clair), var(--bleu-nuit));
+    --tbordure-claire : light-dark(var(--bordure-claire), rgba(30, 145, 221, 0.822))
 }
 
 html {
@@ -27,8 +37,8 @@ html {
 
 body {
     font-family: "Inter", system-ui, -apple-system, sans-serif;
-    color: var(--noir-profond);
-    background-color: var(--blanc);
+    color: var(--tnoir-profond);
+    background-color: var(--tblanc);
     line-height: 1.65;
 }
 
@@ -45,8 +55,8 @@ input:focus-visible {
     top: 0;
     z-index: 100;
     padding: 0 3%;
-    background-color: var(--blanc);
-    border-bottom: 1px solid var(--bordure-claire);
+    background-color: var(--tblanc);
+    border-bottom: 1px solid var(--tbordure-claire);
     transition: translate 0.25s;
     @container scroll-state(scrolled: bottom) {
         translate: 0 -100%;
@@ -90,7 +100,7 @@ input:focus-visible {
     line-height: unset;
     cursor:pointer;
     /**/
-    color: var(--noir-profond);
+    color: var(--tnoir-profond);
     text-decoration: none;
     white-space: nowrap;
     border-radius: var(--rayon);
@@ -99,8 +109,8 @@ input:focus-visible {
 
 .header-nav a:hover,
 .header-nav > div:hover {
-    background-color: var(--cyan-clair);
-    color: var(--bleu-nuit);
+    background-color: var(--tcyan-clair);
+    color: var(--tbleu-nuit);
 }
 
 .dropdown {
@@ -136,8 +146,8 @@ input:focus-visible {
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 8px;
-    background-color: var(--blanc);
-    border: 1px solid var(--bordure-claire);
+    background-color: var(--tblanc);
+    border: 1px solid var(--tbordure-claire);
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(11, 60, 93, 0.12);
     opacity: 0;
@@ -159,22 +169,22 @@ input:focus-visible {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--gris-ardoise);
+    color: var(--tgris-ardoise);
 }
 
 .dropdown-content a {
     display: block;
     padding: 9px 12px;
     font-size: 14px;
-    color: var(--noir-profond);
+    color: var(--tnoir-profond);
     text-decoration: none;
     border-radius: var(--rayon);
     transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .dropdown-content a:hover {
-    background-color: var(--gris-clair);
-    color: var(--bleu-nuit);
+    background-color: var(--tgris-clair);
+    color: var(--tbleu-nuit);
 }
 
 .mobile-menu-btn {
@@ -184,8 +194,8 @@ input:focus-visible {
     height: 40px;
     padding: 0 12px;
     background-color: transparent;
-    color: var(--bleu-nuit);
-    border: 1px solid var(--bordure-claire);
+    color: var(--tbleu-nuit);
+    border: 1px solid var(--tbordure-claire);
     border-radius: var(--rayon);
     font-size: 14px;
     font-weight: 500;
@@ -194,7 +204,7 @@ input:focus-visible {
 }
 
 .mobile-menu-btn:hover {
-    background-color: var(--gris-clair);
+    background-color: var(--tgris-clair);
 }
 
 /* Contenu des pages */
@@ -219,7 +229,7 @@ input:focus-visible {
 .entry-title {
     font-size: clamp(1.75rem, 3vw, 2.3rem);
     font-weight: 700;
-    color: var(--bleu-nuit);
+    color: var(--tbleu-nuit);
     line-height: 1.25;
 }
 
@@ -230,7 +240,7 @@ input:focus-visible {
 .site-main article h2 {
     font-size: 1.35rem;
     font-weight: 600;
-    color: var(--bleu-nuit);
+    color: var(--tbleu-nuit);
     margin: 34px 0 12px;
     padding-left: 12px;
     border-left: 4px solid var(--cyan-ufmv);
@@ -240,22 +250,22 @@ input:focus-visible {
 .site-main article h3 {
     font-size: 1.1rem;
     font-weight: 600;
-    color: var(--bleu-nuit);
+    color: var(--tbleu-nuit);
     margin: 22px 0 8px;
 }
 
 .site-main article p {
     margin-bottom: 14px;
-    color: var(--noir-profond);
+    color: var(--tnoir-profond);
 }
 
 .site-main article strong {
-    color: var(--bleu-nuit);
+    color: var(--tbleu-nuit);
     font-weight: 600;
 }
 
 .site-main article em {
-    color: var(--gris-ardoise);
+    color: var(--tgris-ardoise);
 }
 
 .site-main article ul,
@@ -272,7 +282,7 @@ input:focus-visible {
 }
 
 .site-main article a {
-    color: var(--bleu-nuit);
+    color: var(--tbleu-nuit);
     font-weight: 500;
     text-decoration: underline;
     text-decoration-color: var(--cyan-ufmv);
@@ -294,8 +304,8 @@ input:focus-visible {
 
 /* Blocs réutilisables */
 .encadre {
-    background-color: var(--gris-clair);
-    border-left: 4px solid var(--bleu-nuit);
+    background-color: var(--tgris-clair);
+    border-left: 4px solid var(--tbleu-nuit);
     border-radius: 0 var(--rayon) var(--rayon) 0;
     padding: 20px 24px;
     margin: 28px 0;
@@ -327,7 +337,7 @@ input:focus-visible {
 
 .site-main article a.btn:hover,
 .btn:hover {
-    color: var(--blanc);
+    color: var(--tblanc);
     opacity: 0.9;
     transform: translateY(-1px);
 }
@@ -340,7 +350,7 @@ input:focus-visible {
 }
 
 .grille-2 > div {
-    background-color: var(--gris-clair);
+    background-color: var(--tgris-clair);
     padding: 20px;
     border-radius: var(--rayon);
     border-top: 3px solid var(--cyan-ufmv);
@@ -352,14 +362,14 @@ input:focus-visible {
     font-size: 15px;
     padding: 9px 12px;
     margin-bottom: 6px;
-    border: 1px solid var(--bordure-claire);
+    border: 1px solid var(--tbordure-claire);
     border-radius: var(--rayon);
-    background-color: var(--gris-clair);
-    color: var(--noir-profond);
+    background-color: var(--tgris-clair);
+    color: var(--tnoir-profond);
 }
 
 #associationRegInput:focus {
-    background-color: var(--blanc);
+    background-color: var(--tblanc);
     border-color: var(--cyan-ufmv);
 }
 
@@ -375,7 +385,7 @@ input:focus-visible {
     height: 48px;
     border: none;
     border-radius: 50%;
-    background-color: var(--bleu-nuit);
+    background-color: var(--tbleu-nuit);
     color: var(--blanc);
     font-size: 18px;
     cursor: pointer;
@@ -396,8 +406,8 @@ input:focus-visible {
 
 /* Footer */
 .site-footer {
-    background-color: var(--gris-clair);
-    border-top: 3px solid var(--bleu-nuit);
+    background-color: var(--tgris-clair);
+    border-top: 3px solid var(--tbleu-nuit);
     margin-top: 72px;
 }
 
@@ -418,7 +428,7 @@ input:focus-visible {
 .footer-tagline {
     font-size: 18px;
     line-height: 1.7;
-    color: var(--gris-ardoise);
+    color: var(--tgris-ardoise);
 }
 
 .footer-title {
@@ -426,7 +436,7 @@ input:focus-visible {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--bleu-nuit);
+    color: var(--tbleu-nuit);
     margin-bottom: 12px;
 }
 
@@ -443,24 +453,24 @@ input:focus-visible {
     margin-left: -12px;
     font-size: 14px;
     font-weight: 500;
-    color: var(--noir-profond);
+    color: var(--tnoir-profond);
     text-decoration: none;
     border-radius: var(--rayon);
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .footer-nav a:hover {
-    background-color: var(--cyan-clair);
-    color: var(--bleu-nuit);
+    background-color: var(--tcyan-clair);
+    color: var(--tbleu-nuit);
 }
 
 .footer-bottom {
     max-width: 1400px;
     margin: 0 auto;
     padding: 18px 24px;
-    border-top: 1px solid var(--bordure-claire);
+    border-top: 1px solid var(--tbordure-claire);
     font-size: 13px;
-    color: var(--gris-ardoise);
+    color: var(--tgris-ardoise);
 }
 
 /* Responsive */
@@ -474,9 +484,9 @@ input:focus-visible {
         flex-direction: column;
         align-items: stretch;
         gap: 4px;
-        background-color: var(--blanc);
+        background-color: var(--tblanc);
         padding: 12px 24px 20px;
-        border-bottom: 1px solid var(--bordure-claire);
+        border-bottom: 1px solid var(--tbordure-claire);
         box-shadow: 0 10px 25px rgba(11, 60, 93, 0.12);
     }
 
