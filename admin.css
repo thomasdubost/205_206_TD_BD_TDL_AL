@@ -13,7 +13,7 @@
     --bordure-claire: rgba(11, 60, 93, 0.12);
     --rayon: 8px;
     --largeur-lecture: 880px;
-
+    /* t pour theme, il suffit juste d'ajouté en préfixe "t" dans les couleurs du CSS pour permettre le changement avec le mode sombre*/
     --tblanc : light-dark(var(--blanc), var(--gris-sombre));
     --tnoir-profond : light-dark(var(--noir-profond), var(--blanc));
     --tbleu-nuit : light-dark(var(--bleu-nuit),var(--cyan-clair));
