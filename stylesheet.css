@@ -54,7 +54,7 @@ input:focus-visible {
     position: sticky;
     top: 0;
     z-index: 100;
-    padding: 0 3%;
+    padding: 10px 3%;
     background-color: var(--tblanc);
     border-bottom: 1px solid var(--tbordure-claire);
     transition: translate 0.25s;
@@ -62,7 +62,10 @@ input:focus-visible {
         translate: 0 -100%;
     }
 }
-
+.site-header .ufmv-logo{
+    /*border: 2px solid red;*/
+    filter : drop-shadow(5px 5px 2px black);
+}
 .header-inner {
     max-width: 1400px;
     margin: 0 auto;

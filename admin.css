@@ -22,19 +22,25 @@
     --tcyan-clair : light-dark(var(--cyan-clair), var(--bleu-nuit));
     --tbordure-claire : light-dark(var(--bordure-claire), rgba(30, 145, 221, 0.822))
 }
-body {
-    margin: 0;
-    display: flex;
+/*body {*/
+/*    margin: 0;*/
+/*    display: flex;*/
+/*    justify-content: center;*/
+/*    align-items: center;*/
+/*    min-height: 100vh;*/
+/*    min-height: 100dvh;*/
+/*    padding: 24px 16px;*/
+/*    box-sizing: border-box;*/
+/*    !* background: #111; *!*/
+/*    background: var(--tblanc);*/
+/*    width: 100%;*/
+/*    overflow-x: hidden;*/
+/*}*/
+.login-div{
+    display:flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 24px 16px;
-    box-sizing: border-box;
-    /* background: #111; */
-    background: var(--tblanc);
-    width: 100%;
-    overflow-x: hidden;
+    padding:51px 16px 51px 16px;
 }
 
 .ring,
@@ -167,7 +173,7 @@ body {
 
 .login .inputBx input:focus-visible,
 .login .links a:focus-visible {
-    outline: 2px solid #fffd44;
+    outline: 2px solid var(--cyan-ufmv);
     outline-offset: 3px;
 }
 
@@ -221,13 +227,15 @@ div.inputBx{
 }
 
 label {
-    position: absolute; left:22px; top: 16px;
-    position-anchor: normal;
+    position: absolute; left:22px; top: 26px; /* Le div qui contient l'input fait exactement 52px, on le place à la moitié */
+    transform: translate(0%,-50%); /* top left ne place pas le centre de l'élément mais son coin haut gauche, 0%, -50% déplace de la moitié de la hauteur de l'élément vers le haut, donc centrage par rapport au centre*/
     pointer-events: none; transition: 0.2s; opacity: 0.6;
+    font-weight: bold;
 }
 /* Move up on focus OR when field has content */
 input:focus + label,
 input:not(:placeholder-shown) + label {
     top: -26px; left: 5px;
-    font-size: 12px; opacity: 1;
+    font-size: 15px; opacity: 1;
+    transform: translate(0%,0%);
 }
