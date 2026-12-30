@@ -25,6 +25,7 @@
 
     --switch-radius : 24px;
     --switch-padding : 4px;
+    --theme-transition : background-color 0.25s linear, color 0.25s linear;
 }
 :root[data-theme="light"] {
     color-scheme: light;
@@ -46,7 +47,7 @@ html {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    transition : background-color 0.25s linear, color 0.25s linear;
+    transition : var(--theme-transition);
 }
 
 body {
@@ -71,7 +72,7 @@ input:focus-visible {
     padding: 10px 3%;
     background-color: var(--tblanc);
     border-bottom: 1px solid var(--tbordure-claire);
-    transition: translate 0.25s;
+    transition: translate 0.25s, border-bottom-color 0.25s linear, var(--theme-transition);
     @container scroll-state(scrolled: bottom) {
         translate: 0 -100%;
     }
@@ -79,7 +80,7 @@ input:focus-visible {
 .site-header .ufmv-logo{
     /*border: 2px solid red;*/
     filter : var(--icon-shadow);
-    transition : filter 0.25s linear;
+    transition : filter 0.25s linear, var(--theme-transition);
     /*background : light-dark(transparent, var(--blanc);*/
 
 }
@@ -247,7 +248,7 @@ input:checked + .slider .switch-icon::before{
     border: none;
     border-radius: var(--rayon);
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.25s linear;
 }
 
 .dropdown-content {
@@ -266,7 +267,7 @@ input:checked + .slider .switch-icon::before{
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
-    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s, var(--theme-transition);
 }
 
 .dropdown:hover .dropdown-content,
@@ -401,7 +402,7 @@ input:checked + .slider .switch-icon::before{
     text-decoration-color: var(--cyan-ufmv);
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
-    transition: color 0.15s ease;
+    transition: color 0.15s ease, background-color 0.25s linear;
 }
 
 .site-main article a:hover {
@@ -445,7 +446,7 @@ input:checked + .slider .switch-icon::before{
     text-decoration: none;
     font-weight: 600;
     border-radius: var(--rayon);
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transition: opacity 0.15s ease, transform 0.15s ease, var(--theme-transition);
 }
 
 .site-main article a.btn:hover,
@@ -505,7 +506,7 @@ input:checked + .slider .switch-icon::before{
     box-shadow: 0 4px 12px rgba(11, 60, 93, 0.25);
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 0.3s, transform 0.3s, background-color 0.2s;
+    transition: opacity 0.3s, transform 0.3s, background-color 0.2s, color 0.2s;
 }
 
 #scrollTopBtn:hover {
@@ -522,6 +523,7 @@ input:checked + .slider .switch-icon::before{
     background-color: var(--tgris-clair);
     border-top: 3px solid var(--tbleu-nuit);
     margin-top: 72px;
+    transition : border-top-color 0.25s linear, var(--theme-transition);
 }
 
 .nom-asso {
@@ -584,6 +586,7 @@ input:checked + .slider .switch-icon::before{
     border-top: 1px solid var(--tbordure-claire);
     font-size: 13px;
     color: var(--tgris-ardoise);
+    transition : border-top-color 0.25s linear, var(--theme-transition);
 }
 
 /* Responsive */

@@ -1,27 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap");
-:root {
-    color-scheme: light dark;
-    --cyan-ufmv: #1EB8E8;
-    --noir-profond: #111111;
-    --blanc: #FFFFFF;
-    --bleu-nuit: #0B3C5D;
-    --cyan-clair: #D6F3FC;
-    --orange-signal: #FF8A1F;
-    --gris-ardoise: #5A6772;
-    --gris-sombre: #272829;
-    --gris-clair: #F2F5F7;
-    --bordure-claire: rgba(11, 60, 93, 0.12);
-    --rayon: 8px;
-    --largeur-lecture: 880px;
-    /* t pour theme, il suffit juste d'ajouté en préfixe "t" dans les couleurs du CSS pour permettre le changement avec le mode sombre*/
-    --tblanc : light-dark(var(--blanc), var(--gris-sombre));
-    --tnoir-profond : light-dark(var(--noir-profond), var(--blanc));
-    --tbleu-nuit : light-dark(var(--bleu-nuit),var(--cyan-clair));
-    --tgris-clair : light-dark(var(--gris-clair), var(--gris-ardoise));
-    --tgris-ardoise : light-dark(var(--gris-ardoise), var(--gris-clair));
-    --tcyan-clair : light-dark(var(--cyan-clair), var(--bleu-nuit));
-    --tbordure-claire : light-dark(var(--bordure-claire), rgba(30, 145, 221, 0.822))
-}
+
 /*body {*/
 /*    margin: 0;*/
 /*    display: flex;*/
@@ -77,7 +55,6 @@
 .ring i {
     position: absolute;
     inset: 0;
-    /* border: 2px solid #fff; */
     border: 2px solid var(--tnoir-profond);
     pointer-events: none;
     transition: border 0.5s, filter 0.5s;
@@ -148,11 +125,9 @@
     width: 100%;
     padding: 12px 20px;
     background: transparent;
-    /* border: 2px solid #fff; */
     border: 2px solid var(--tnoir-profond);
     border-radius: 40px;
     font-size: 1.2em;
-    /* color: #fff; */
     color: var(--tnoir-profond);
     box-shadow: none;
     outline: none;
@@ -160,14 +135,13 @@
 
 .login .inputBx input[type="submit"] {
     width: 100%;
-    /* background: linear-gradient(45deg, #ff357a, #fff172); */
+    color: var(--blanc);
     background: linear-gradient(45deg, var(--cyan-ufmv),var(--bleu-nuit) );
     border: none;
     cursor: pointer;
 }
 
 .login .inputBx input::placeholder {
-    /* color: rgba(255, 255, 255, 0.75); */
     color: rgba(0, 0, 0, 0.75);
 }
 
@@ -187,7 +161,6 @@
 }
 
 .login .links a {
-    /* color: #fff; */
     color: var(--tnoir-profond);
     text-decoration: none;
 }
@@ -226,15 +199,15 @@ div.inputBx{
     margin-bottom:20px;
 }
 
-label {
+.login-div label {
     position: absolute; left:22px; top: 26px; /* Le div qui contient l'input fait exactement 52px, on le place à la moitié */
     transform: translate(0%,-50%); /* top left ne place pas le centre de l'élément mais son coin haut gauche, 0%, -50% déplace de la moitié de la hauteur de l'élément vers le haut, donc centrage par rapport au centre*/
     pointer-events: none; transition: 0.2s; opacity: 0.6;
     font-weight: bold;
 }
 /* Move up on focus OR when field has content */
-input:focus + label,
-input:not(:placeholder-shown) + label {
+.login-div input:focus + label,
+.login div input:not(:placeholder-shown) + label {
     top: -26px; left: 5px;
     font-size: 15px; opacity: 1;
     transform: translate(0%,0%);
