@@ -1,19 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap");
 
-/*body {*/
-/*    margin: 0;*/
-/*    display: flex;*/
-/*    justify-content: center;*/
-/*    align-items: center;*/
-/*    min-height: 100vh;*/
-/*    min-height: 100dvh;*/
-/*    padding: 24px 16px;*/
-/*    box-sizing: border-box;*/
-/*    !* background: #111; *!*/
-/*    background: var(--tblanc);*/
-/*    width: 100%;*/
-/*    overflow-x: hidden;*/
-/*}*/
 .login-div{
     display:flex;
     justify-content: center;
@@ -111,7 +97,6 @@
 
 .login h2 {
     font-size: 2em;
-    /* color: #fff; */
     color: var(--tnoir-profond);
 }
 

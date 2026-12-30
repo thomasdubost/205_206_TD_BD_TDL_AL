@@ -78,10 +78,8 @@ input:focus-visible {
     }
 }
 .site-header .ufmv-logo{
-    /*border: 2px solid red;*/
     filter : var(--icon-shadow);
     transition : filter 0.25s linear, var(--theme-transition);
-    /*background : light-dark(transparent, var(--blanc);*/
 
 }
 
