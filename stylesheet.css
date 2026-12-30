@@ -21,9 +21,22 @@
     --tgris-clair : light-dark(var(--gris-clair), var(--gris-ardoise));
     --tgris-ardoise : light-dark(var(--gris-ardoise), var(--gris-clair));
     --tcyan-clair : light-dark(var(--cyan-clair), var(--bleu-nuit));
-    --tbordure-claire : light-dark(var(--bordure-claire), rgba(30, 145, 221, 0.822))
-}
+    --tbordure-claire : light-dark(var(--bordure-claire), rgba(30, 145, 221, 0.822));
 
+    --switch-radius : 24px;
+    --switch-padding : 4px;
+}
+:root[data-theme="light"] {
+    color-scheme: light;
+    --icon-shadow : drop-shadow(4px 4px 2px black);
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --icon-shadow : drop-shadow(-2px 0px 1px white)
+                    drop-shadow(2px 0px 1px white)
+                    drop-shadow(0px 2px 1px white)
+                    drop-shadow(0px -2px 1px white)
+}
 html {
     container-type: scroll-state;
     scroll-behavior: smooth;
@@ -33,6 +46,7 @@ html {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    transition : background-color 0.25s linear, color 0.25s linear;
 }
 
 body {
@@ -64,7 +78,103 @@ input:focus-visible {
 }
 .site-header .ufmv-logo{
     /*border: 2px solid red;*/
-    filter : drop-shadow(5px 5px 2px black);
+    filter : var(--icon-shadow);
+    transition : filter 0.25s linear;
+    /*background : light-dark(transparent, var(--blanc);*/
+
+}
+
+.switch {
+    position : relative;
+    display: inline-block;
+    width: calc(var(--switch-radius) * 2 + var(--switch-padding) * 2);
+    height: calc(var(--switch-radius) + var(--switch-padding)*2);
+    flex-shrink: 0;
+}
+.switch input{
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+/*.slider:before {*/
+/*    position: absolute;*/
+/*    content: "";*/
+/*    height: var(--switch-radius);*/
+/*    width: var(--switch-radius);*/
+/*    left: var(--switch-padding);*/
+/*    bottom: var(--switch-padding);*/
+/*    background-color: white;*/
+/*    -webkit-transition: .4s;*/
+/*    transition: .4s;*/
+/*}*/
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: var(--switch-radius);
+    width: var(--switch-radius);
+    left: var(--switch-padding);
+    bottom: var(--switch-padding);
+    background-color: white;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+.switch-icon {
+    position: absolute;
+    z-index: 2;
+    left: var(--switch-padding);
+    bottom: var(--switch-padding);
+    width: var(--switch-radius);
+    height: var(--switch-radius);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: calc(var(--switch-radius) * 0.65);
+    pointer-events: none;
+    transition: .4s;
+}
+.switch-icon::before{
+    content:"☀️";
+}
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before, input:checked + .slider .switch-icon {
+    -webkit-transform: translateX(var(--switch-radius));
+    -ms-transform: translateX(var(--switch-radius));
+    transform: translateX(var(--switch-radius));
+}
+input:checked + .slider .switch-icon::before{
+    content:"🌙";
+}
+
+/* Rounded sliders */
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
 }
 .header-inner {
     max-width: 1400px;

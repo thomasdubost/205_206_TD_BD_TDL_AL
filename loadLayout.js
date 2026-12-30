@@ -1,4 +1,6 @@
 async function loadLayout() {
+    const saved = localStorage.getItem('theme');
+    document.documentElement.dataset.theme = saved || (window.matchMedia('(prefers-color-scheme: dark)') ? 'dark' : 'light') // Si le mode n'est pas enregistré (première visite), prendre le thème du système de l'utilisateur.
     const parser = new DOMParser(); // Parser pour lire transformer le contenu textuel des .html en DOM
     const [header, footer, scrollBack] = await Promise.all([ // Récupération des fichiers de l'entête, du pied de page, et du bouton pour remonter au haut de la page
         fetch("/header.html").then((r) => r.text()),
@@ -49,6 +51,12 @@ async function loadLayout() {
             btn.classList.remove("visible");
         }
     }
+    document.getElementById('theme-toggle').checked = document.documentElement.dataset.theme === 'dark'
+    document.getElementById('theme-toggle').addEventListener('change', (e) => {
+        const next = e.target.checked ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
+    });
 }
 
 function filterFunction() {
