@@ -7,8 +7,24 @@
     <link rel="stylesheet" href="admin.css">
     <link rel="icon" type="image/png" href="assets/UFMV_logo.png">
     <script src="loadLayout.js" type="module"></script>
+    <script>
+        function showNotif() {
+            const n = document.getElementById("notif");
+            n.classList.add("show");
+            setTimeout(() => n.classList.remove("show"), 2000); // auto-hide
+        }
+
+        const params = new URLSearchParams(window.location.search); // Récupère les paramètres dans l'URL (?param=value)
+        window.onload=()=> { // Une fois que toute la page a fini de charger
+            if (params.get("error")) { // S'il y avait le paramètre error (mot de passe ou nom d'utilisateur incorrect)
+                showNotif(); // Affiche la notification
+                window.history.replaceState({}, '', window.location.pathname); // Et réinitialise l'URL à admin.html (sans ?error=1) lors du rechargement de la page
+            }
+        };
+    </script>
 </head>
     <body>
+    <div id="notif">❌ Mot de passe ou nom d'utilisateur incorrecte !</div>
     <header id="site-header" class="site-header">
     </header>
         <div class="login-div">
