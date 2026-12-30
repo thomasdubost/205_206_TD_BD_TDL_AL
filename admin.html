@@ -5,6 +5,7 @@
     <title>Admin login</title>
     <link rel="stylesheet" href="stylesheet.css">
     <link rel="stylesheet" href="admin.css">
+    <link rel="icon" type="image/png" href="assets/UFMV_logo.png">
     <script src="loadLayout.js" type="module"></script>
 </head>
     <body>
@@ -15,14 +16,14 @@
                 <i style="--clr:var(--cyan-ufmv);" aria-hidden="true"></i>
                 <i style="--clr:var(--orange-signal);" aria-hidden="true"></i>
                 <i style="--clr:var(--bleu-nuit);" aria-hidden="true"></i>
-                <form class="login">
+                <form class="login" action="login.php" method="post">
                     <h2>Connexion</h2>
                     <div class="inputBx inputText">
-                        <input id="username" type="text" placeholder=" " autocomplete="username"/>
+                        <input name="username" id="username" type="text" placeholder=" " autocomplete="username"/>
                         <label for="username" class="sr-only">Nom d'utilisateur</label>
                     </div>
                     <div class="inputBx inputText">
-                        <input id="password" type="password" placeholder=" " autocomplete="current-password"/>
+                        <input name="password" id="password" type="password" placeholder=" " autocomplete="current-password"/>
                         <label for="password" class="sr-only">Mot de passe</label>
 
                     </div>

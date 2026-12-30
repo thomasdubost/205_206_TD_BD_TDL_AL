@@ -1,0 +1,14 @@
+{
+    "name": "tdbdtdlal/sae",
+    "description": "SAE3.01, refonte du site (backend + frontend) de l'UAFLMV",
+    "type": "project",
+    "require": {
+        "zircote/swagger-php": "^7.17",
+        "monolog/monolog": "^3.14"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tdbdtdlal\\Sae\\": "src/"
+        }
+    }
+}
