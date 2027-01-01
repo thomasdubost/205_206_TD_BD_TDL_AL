@@ -18,7 +18,12 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
         User::factory()->create([
             'username' => 'Akumi',
-            'passwordHash' => password_hash("root", PASSWORD_DEFAULT),
+            'password' => password_hash("AkumiDany", PASSWORD_DEFAULT),
+            'admin' => true
+        ]);
+        User::factory()->create([
+            'username' => 'root',
+            'password' => password_hash("root",PASSWORD_DEFAULT),
             'admin' => true
         ]);
     }
