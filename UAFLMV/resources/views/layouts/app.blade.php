@@ -1,6 +1,8 @@
 {{-- resources/views/layouts/app.blade.php --}}
-    @vite('resources/js/script.js')
-    @vite('resources/css/app.css')
+@vite('resources/js/app.js')
+@vite('resources/css/app.css')
+@vite('resources/js/script.js')
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -28,6 +30,7 @@
             <a href="/articles/QueVaTilMArriver">Que va-t-il m'arriver ?</a>
             <a href="/articles/QuestionReponse">Questions / réponses</a>
             <a href="/articles/ContactezNous">Contactez-nous</a>
+
             <div class="dropdown">
                 <button
                         class="hamburger-btn"
@@ -36,7 +39,7 @@
                         aria-expanded="false"
                         aria-controls="dropdown-content">
                             Dans votre région
-</button>
+                </button>
                 <div class="dropdown-content" id="dropdown-content">
                     <p class="dropdown-title">Associations régionales</p>
                     <input type="text" placeholder="Rechercher.." id="associationRegInput"
@@ -117,8 +120,18 @@
                             href="https://www.mutiles-voix.com/associations/alsace/"
                             target="_blank"
                             rel="noopener noreferrer">Alsace</a>
+
                 </div>
             </div>
+            @auth
+                <a href="/dashboard">Panneau de contrôle</a>
+                <span>Logged in as {{auth()->user()->username}}</span>
+                <form action="/logout" method="post" style="dislay:none;" id="logout-form">
+                    @csrf
+                </form>
+                <i class="bi bi-box-arrow-right" onclick="event.preventDefault(); document.querySelector('#logout-form').submit()"></i>
+                @endauth
+
         </nav>
         <button
                 class="mobile-menu-btn"
@@ -131,6 +144,7 @@
     </div>
 </header>
 <button id="scrollTopBtn" aria-label="Retour en haut">↑</button>
+
 @yield('content')
 <footer class="site-footer" id="site-footer">
     <h1 class="nom-asso">U-F-M-V</h1>

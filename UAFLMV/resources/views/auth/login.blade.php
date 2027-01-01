@@ -30,6 +30,7 @@
         <i style="--clr:var(--orange-signal);" aria-hidden="true"></i>
         <i style="--clr:var(--bleu-nuit);" aria-hidden="true"></i>
         <form class="login" action="login" method="post">
+            @csrf
             <h2>Connexion</h2>
             <div class="inputBx inputText">
                 <input name="username" id="username" type="text" placeholder=" " autocomplete="username"/>
