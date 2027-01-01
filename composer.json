@@ -6,7 +6,6 @@
         "zircote/swagger-php": "^7.17",
         "monolog/monolog": "^3.14",
       "ext-pdo": "*",
-        "laravel/installer": "^5.33",
         "vlucas/phpdotenv": "^5.8"
     },
     "autoload": {
