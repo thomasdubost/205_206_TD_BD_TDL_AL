@@ -30,7 +30,9 @@
             <a href="/articles/QueVaTilMArriver">Que va-t-il m'arriver ?</a>
             <a href="/articles/QuestionReponse">Questions / réponses</a>
             <a href="/articles/ContactezNous">Contactez-nous</a>
-
+            @guest
+                <a href="/login">Connexion <i class="bi bi-box-arrow-in-right"></i></a>
+            @endguest
             <div class="dropdown">
                 <button
                         class="hamburger-btn"
@@ -124,13 +126,17 @@
                 </div>
             </div>
             @auth
-                <a href="/dashboard">Panneau de contrôle</a>
-                <span>Logged in as {{auth()->user()->username}}</span>
-                <form action="/logout" method="post" style="dislay:none;" id="logout-form">
-                    @csrf
-                </form>
+                @if (auth()->user()->admin)
+                    <a href="/dashboard">Panneau de contrôle</a>
+                    <span>Logged in as {{auth()->user()->username}}</span>
+                    <form action="/logout" method="post" style="dislay:none;" id="logout-form">
+                        @csrf
+                    </form>
+                @endif
+                <a>
                 <i class="bi bi-box-arrow-right" onclick="event.preventDefault(); document.querySelector('#logout-form').submit()"></i>
-                @endauth
+                </a>
+            @endauth
 
         </nav>
         <button
@@ -142,6 +148,17 @@
                     ☰
         </button>
     </div>
+    <script>
+        const root = document.documentElement;
+        root.classList.add("no-transition");
+        requestAnimationFrame(()=>{
+            requestAnimationFrame(()=>{
+                root.classList.remove('no-transition')
+            })
+        })
+        root.dataset.theme = localStorage.getItem("theme") || (window.matchMedia('(prefers-color-scheme: dark)') ? 'dark' : 'light') // Si le mode n'est pas enregistré (première visite), prendre le thème du système de l'utilisateur.
+        document.getElementById('theme-toggle').checked = root.dataset.theme === 'dark'
+    </script>
 </header>
 <button id="scrollTopBtn" aria-label="Retour en haut">↑</button>
 
@@ -152,9 +169,9 @@
         <nav class="footer-nav" aria-label="Navigation secondaire">
             <h2 class="footer-title">Découvrir</h2>
             <ul>
-                <li><a href="/articles/Actualite.html">Actualité</a></li>
-                <li><a href="/articles/Culture.html">Culture</a></li>
-                <li><a href="/articles/ContactezNous.html">Contactez-nous</a></li>
+                <li><a href="/articles/Actualite">Actualité</a></li>
+                <li><a href="/articles/Culture">Culture</a></li>
+                <li><a href="/articles/ContactezNous">Contactez-nous</a></li>
             </ul>
         </nav>
     </div>

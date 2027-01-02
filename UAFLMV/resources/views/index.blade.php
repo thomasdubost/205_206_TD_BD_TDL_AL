@@ -5,7 +5,7 @@
             <main id="main" class="site-main">
                 <article class="page">
                     <header class="entry-header">
-                        <h1 class="entry-title">site de l'UFMV</h1>
+                        <h1 class="entry-title">Site de l'UFMV</h1>
                     </header>
                     <div class="entry-content">
                     </div>

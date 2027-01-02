@@ -46,6 +46,14 @@
     drop-shadow(0px 2px 1px white)
     drop-shadow(0px -2px 1px white)
 }
+
+.no-transition,
+.no-transition *,
+.no-transition *::before,
+.no-transition *::after {
+    transition: none !important;
+}
+
 html {
     container-type: scroll-state;
     scroll-behavior: smooth;

@@ -1,6 +1,6 @@
 async function loadLayout() {
-    const saved = localStorage.getItem('theme');
-    document.documentElement.dataset.theme = saved || (window.matchMedia('(prefers-color-scheme: dark)') ? 'dark' : 'light') // Si le mode n'est pas enregistré (première visite), prendre le thème du système de l'utilisateur.
+    const root = document.documentElement;
+
     const btn = document.querySelector("#scrollTopBtn"); // Récupération du bouton
     console.log("Header and footer loaded!");
     document.querySelector("#associationRegInput").onkeyup = filterFunction; // Appel de la fonction filtre quand l'utilisateur tape dans la barre de recherche
@@ -39,7 +39,7 @@ async function loadLayout() {
             btn.classList.remove("visible");
         }
     }
-    document.getElementById('theme-toggle').checked = document.documentElement.dataset.theme === 'dark'
+
     document.getElementById('theme-toggle').addEventListener('change', (e) => {
         const next = e.target.checked ? 'dark' : 'light';
         document.documentElement.dataset.theme = next;

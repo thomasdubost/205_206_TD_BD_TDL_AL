@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Log;
 Route::get('/', function () {
     return view('index');
 });
-Route::get('/login', fn ()=>view('auth.login'));
+Route::get('/login', fn ()=>view('auth.login'))->middleware('guest');
 Route::post('/login', function (Request $request){
    $credentials = $request->validate([
        'username' => ['required','string'],
@@ -25,8 +25,14 @@ Route::post('/logout', function(Request $request){
     $request->session()->invalidate();
     Log::info("Logged out");
     return redirect()->intended('/');
-
 });
+Route::get('/dashboard', function(){
+    Log::debug(sprintf('%d',Auth::user()->admin));
+    return view('dashboard');
+})->middleware(['auth','admin']);
+
+//Route::middleware(['auth','admin'])->group()
+
 Route::get('/articles/{slug}', function (string $slug){
    return view("articles.$slug");
 });
